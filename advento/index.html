@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Advento Bora Bibliar</title>
+<meta name="description" content="Uma porta por dia, de 2 a 25 de dezembro: a história de Jesus, da promessa ao Natal, com uma tarefa simples para fazer sozinho ou em família.">
+<meta property="og:title" content="Advento Bora Bibliar">
+<meta property="og:description" content="Uma porta por dia até o Natal, com a história de Jesus e uma tarefa em família.">
+<meta name="theme-color" content="#4F3F84">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234F3F84'/%3E%3Crect x='14' y='26' width='36' height='26' rx='4' fill='%23FF662A'/%3E%3Crect x='11' y='19' width='42' height='10' rx='3' fill='%23FFA22A'/%3E%3Crect x='29' y='19' width='6' height='33' fill='%23FFF9F2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,400&family=Nunito:wght@500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#4F3F84;--navy-deep:#3B2F66;--navy-soft:#6656A0;--navy-tint:#F1EEF9;--gold:#FFA22A;--gold-soft:#FFE8C7;--orange:#FF662A;--orange-soft:#FFE3D6;--green:#82AC26;--green-deep:#5F8418;--green-soft:#EAF3D3;--paper:#FFF9F2;--line:#F2E4D4;--ink:#2A2340;--ink-soft:#6A6180}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;background:var(--paper);color:var(--ink);font-family:Nunito,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+
+/* ---------- topo ---------- */
+.hero{position:relative;background:var(--navy);color:#fff;text-align:center;padding:40px 20px 70px;border-radius:0 0 40px 40px;overflow:hidden}
+.snow{position:absolute;inset:0;pointer-events:none}
+.snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.5;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(420px)}}
+.hero .tag{display:inline-block;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--gold-soft);background:rgba(255,255,255,.1);padding:6px 14px;border-radius:999px}
+.hero h1{margin:14px 0 0;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:54px;line-height:1;letter-spacing:-.01em}
+.hero .sub{font-family:Caveat,cursive;font-weight:700;font-size:30px;color:var(--gold);margin-top:4px}
+.hero p{margin:14px auto 0;max-width:400px;font-size:15.5px;line-height:1.5;color:#E4DEF5}
+.stats{position:relative;z-index:2;display:flex;gap:10px;justify-content:center;margin:-32px auto 0;max-width:520px;padding:0 16px}
+.stat{flex:1;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 10px;text-align:center;box-shadow:0 6px 20px rgba(79,63,132,.08)}
+.stat b{display:block;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:26px;color:var(--navy);line-height:1.1}
+.stat span{font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+
+/* ---------- calendário ---------- */
+main{max-width:760px;margin:0 auto;padding:26px 16px 30px}
+.how{text-align:center;font-family:Caveat,cursive;font-size:23px;color:var(--navy-soft);margin:0 0 18px}
+.board{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:84px;grid-auto-flow:dense;gap:10px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:0 10px 30px rgba(79,63,132,.08)}
+@media (min-width:620px){.board{grid-template-columns:repeat(6,1fr);grid-auto-rows:96px;gap:12px;padding:18px}}
+.box{position:relative;border-radius:16px;overflow:hidden;perspective:600px;transition:transform .2s ease;-webkit-tap-highlight-color:transparent}
+.box.w{grid-column:span 2}.box.t{grid-row:span 2}.box.big{grid-column:span 2;grid-row:span 2}
+.box:not(.locked):hover{transform:translateY(-3px)}
+.box:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+/* interior (aparece quando aberta) */
+.inside{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px;background:var(--paper);box-shadow:inset 0 3px 12px rgba(79,63,132,.18);border-radius:16px;text-align:center}
+.inside .em{font-size:30px;line-height:1}
+.box.big .inside .em{font-size:52px}
+.inside small{font-size:10.5px;font-weight:800;color:var(--navy);line-height:1.15;max-width:100%}
+.box.big .inside small{font-size:13px}
+.inside .n2{position:absolute;top:6px;left:8px;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:13px;color:var(--ink-soft)}
+.inside .done{position:absolute;top:5px;right:6px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#5B3300;display:none;place-items:center;font-size:12px;font-weight:800}
+.box.done .inside .done{display:grid}
+/* tampa (a porta) */
+.lid{position:absolute;inset:0;border-radius:16px;transform-origin:left center;transition:transform .55s cubic-bezier(.3,.7,.3,1),opacity .55s;backface-visibility:hidden;display:grid;place-items:center}
+.box.opened .lid{transform:rotateY(-105deg);opacity:0;pointer-events:none}
+.lid .num{position:relative;z-index:2;width:42px;height:42px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:20px;box-shadow:0 3px 10px rgba(0,0,0,.15)}
+.box.big .lid .num{width:70px;height:70px;font-size:34px}
+.lid .knob{position:absolute;right:9px;top:50%;width:7px;height:7px;margin-top:-3px;border-radius:50%;background:rgba(255,255,255,.75)}
+.lid .lock{position:absolute;bottom:5px;right:5px;z-index:2;font-size:10px;line-height:1;background:rgba(255,255,255,.85);padding:4px;border-radius:999px}
+/* hoje */
+.box.today{box-shadow:0 0 0 3px var(--gold),0 0 22px rgba(255,162,42,.7);animation:glow 1.8s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 3px var(--gold),0 0 6px rgba(255,162,42,.3)}}
+.box.today .lid .hoje{position:absolute;top:6px;left:50%;transform:translateX(-50%);z-index:3;background:var(--gold);color:#5B3300;font-size:10px;font-weight:800;letter-spacing:.12em;padding:2px 8px;border-radius:999px}
+/* estampas */
+.c0{background:var(--navy)}.c1{background:var(--orange)}.c2{background:var(--gold)}.c3{background:var(--green)}.c4{background:var(--navy-soft)}.c5{background:var(--green-deep)}
+.s0{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.16) 0 8px,transparent 8px 18px)}
+.s1{background-image:radial-gradient(rgba(255,255,255,.35) 2px,transparent 2.5px);background-size:14px 14px}
+.s2{background-image:linear-gradient(rgba(255,255,255,.14) 50%,transparent 50%),linear-gradient(90deg,rgba(255,255,255,.14) 50%,transparent 50%);background-size:20px 20px}
+.s3{background-image:radial-gradient(circle at 30% 30%,rgba(255,255,255,.3) 0 3px,transparent 4px),radial-gradient(circle at 75% 70%,rgba(255,255,255,.22) 0 2px,transparent 3px);background-size:26px 26px}
+.s4{background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0 6px,transparent 6px 16px)}
+.s5{background-image:repeating-linear-gradient(-45deg,rgba(255,255,255,.12) 0 4px,transparent 4px 9px),repeating-linear-gradient(45deg,rgba(255,255,255,.12) 0 4px,transparent 4px 9px)}
+.rib::before,.rib::after{content:"";position:absolute;background:rgba(255,249,242,.85);z-index:1}
+.rib::before{left:50%;top:0;bottom:0;width:10px;margin-left:-5px}
+.rib::after{top:50%;left:0;right:0;height:10px;margin-top:-5px}
+
+/* ---------- janela do dia ---------- */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(42,35,64,.55);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.ov.show{opacity:1;pointer-events:auto}
+.sheet{position:relative;width:100%;max-width:560px;max-height:92vh;overflow-y:auto;background:var(--paper);border-radius:28px 28px 0 0;transform:translateY(40px);transition:transform .3s cubic-bezier(.3,.7,.3,1);-webkit-overflow-scrolling:touch}
+.ov.show .sheet{transform:none}
+@media (min-width:620px){.ov{align-items:center}.sheet{border-radius:28px;max-height:88vh}}
+.sh-top{position:relative;padding:26px 24px 22px;color:#fff;border-radius:28px 28px 0 0;overflow:hidden}
+.sh-top .em{font-size:44px;line-height:1}
+.sh-top .d{font-weight:800;font-size:12px;letter-spacing:.14em;opacity:.9;margin-top:10px}
+.sh-top h2{margin:4px 0 0;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:28px;line-height:1.15}
+.sh-top .ph{display:inline-block;margin-top:10px;font-weight:800;font-size:11.5px;letter-spacing:.08em;background:rgba(255,255,255,.2);padding:4px 10px;border-radius:999px}
+.x{position:absolute;top:14px;right:14px;z-index:3;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.22);color:#fff;font-size:22px;line-height:38px;text-align:center}
+.sh-body{padding:20px 22px 26px}
+.blk{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin-bottom:12px}
+.blk h3{margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--orange)}
+.blk .ref{font-weight:800;color:var(--navy);font-size:15px}
+.blk blockquote{margin:10px 0 0;font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400;font-size:18px;line-height:1.5;color:var(--ink)}
+.blk blockquote cite{display:block;margin-top:6px;font-family:Nunito,sans-serif;font-style:normal;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--ink-soft)}
+.blk p{margin:0;font-size:16px;line-height:1.6}
+.task{background:var(--gold-soft);border-color:#F8D8A8}
+.task h3{color:#9A5A00}
+.kids{margin-top:12px;padding-top:12px;border-top:1px dashed #E9C48E;font-size:15px;line-height:1.55}
+.kids b{color:#9A5A00}
+.pray{background:var(--navy-tint);border-color:#DDD6F0}
+.pray h3{color:var(--navy)}
+.pray p{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:17px}
+.acts{display:flex;gap:10px;margin-top:16px}
+.btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:16px;padding:14px 16px;font-weight:800;font-size:15.5px;text-decoration:none;text-align:center}
+.btn.main{background:var(--navy);color:#fff}
+.btn.main.ok{background:var(--green)}
+.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.cta{display:block;margin-top:12px;background:var(--orange);color:#fff;text-decoration:none;border-radius:20px;padding:16px 18px}
+.cta b{display:block;font-family:Fraunces,Georgia,serif;font-size:18px}
+.cta span{font-size:14px;opacity:.95}
+
+.toast{position:fixed;left:50%;bottom:24px;z-index:60;transform:translate(-50%,30px);background:var(--ink);color:#fff;font-weight:700;font-size:15px;padding:12px 20px;border-radius:999px;opacity:0;transition:.25s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+footer{text-align:center;padding:10px 16px 40px;color:var(--ink-soft);font-size:13px}
+footer a{color:var(--navy);font-weight:800}
+footer .bb{display:block;margin-top:6px;font-family:Fraunces,Georgia,serif;font-weight:600;color:var(--navy);font-size:15px}
+footer .bb i{font-family:Caveat,cursive;font-style:normal;color:var(--orange);font-size:19px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+.confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:conf 2.6s ease-in forwards}
+@keyframes conf{to{transform:translateY(105vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){.snow,.confetti{display:none}.box.today{animation:none}.lid,.sheet,.box{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="snow" id="snow"></div>
+  <span class="tag">BORA BIBLIAR · NATAL</span>
+  <h1>Advento</h1>
+  <div class="sub">a caminho da manjedoura</div>
+  <p>Uma porta por dia, de 2 a 25 de dezembro. Da primeira promessa até o nascimento de Jesus, com uma tarefa simples para viver sozinho ou em família.</p>
+</header>
+
+<div class="stats">
+  <div class="stat"><b id="sFalta">–</b><span id="sFaltaL">até o Natal</span></div>
+  <div class="stat"><b id="sAbertas">0</b><span>portas</span></div>
+  <div class="stat"><b id="sFeitas">0</b><span>tarefas ⭐</span></div>
+</div>
+
+<main>
+  <p class="how">toque na porta de hoje para abrir 🎁</p>
+  <div class="board" id="board"></div>
+</main>
+
+<footer>
+  As portas abrem no dia certo, e as dos dias que passaram continuam abertas.<br>
+  O seu progresso fica salvo neste aparelho.
+  <span class="bb">Bora Bibliar · <i>Christian Hub</i></span>
+  <a href="../">mais conteúdos do Bora Bibliar</a>
+</footer>
+
+<div class="ov" id="ov" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle" id="sheet"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const GUIA = 'https://drive.google.com/file/d/12ssxaTh9-T-oAyvY__i88-i4aTAR8Qyw/view?usp=sharing';
+const YEAR = 2026;
+const PHASES = { 1: 'A PROMESSA', 2: 'A PREPARAÇÃO', 3: 'O NASCIMENTO', 4: 'POR QUE ELE VEIO' };
+const D = {
+ 2: {f:1, e:'🍎', t:'A primeira promessa', ref:'Gênesis 3:1-15', v:'Porei inimizade entre você e a mulher, entre a sua descendência e o descendente dela; este lhe ferirá a cabeça, e você lhe ferirá o calcanhar.', vr:'Gênesis 3:15',
+   p:'Logo depois do primeiro pecado, quando tudo parecia perdido, Deus já fez uma promessa: um descendente da mulher venceria o mal. Antes mesmo de o problema terminar, Deus já tinha um plano de resgate. O Natal começou ali!',
+   k:'Escreva num papel “Deus sempre tem um plano” e cole num lugar que você vê todo dia: a geladeira, o espelho ou a árvore de Natal.',
+   c:'Peça para as crianças desenharem uma luz vencendo a escuridão e pendurem o desenho na árvore.'},
+ 3: {f:1, e:'⭐', t:'Conte as estrelas', ref:'Gênesis 12:1-3; 15:5', v:'Olhe para o céu e conte as estrelas, se é que pode contá-las. (...) Assim será a sua descendência.', vr:'Gênesis 15:5',
+   p:'Deus prometeu a Abraão uma família enorme, e que por meio dela todos os povos da terra seriam abençoados. Jesus nasceu dessa família. A bênção prometida a Abraão chegou até nós!',
+   k:'À noite, olhe para o céu (pode ser pela janela) e agradeça a Deus por 3 promessas que Ele já cumpriu na sua vida.',
+   c:'Recortem estrelas de papel e escrevam em cada uma o nome de alguém da família. Elas podem enfeitar a árvore.'},
+ 4: {f:1, e:'👶', t:'Um sinal: Emanuel', ref:'Isaías 7:14', v:'Por isso o Senhor mesmo lhes dará um sinal: a virgem ficará grávida e dará à luz um filho, e o chamará Emanuel.', vr:'Isaías 7:14',
+   p:'Uns 700 anos antes do nascimento de Jesus, Isaías anunciou que uma virgem teria um filho chamado Emanuel, que quer dizer “Deus conosco”. Deus não ficou distante: Ele veio morar perto de nós.',
+   k:'Hoje, sempre que lembrar, diga baixinho: “Deus está comigo agora”. À noite, pense em que momento isso fez diferença.',
+   c:'Escondam pela casa um papel escrito “EMANUEL: Deus conosco” e brinquem de procurar. Quem achar lê em voz alta.'},
+ 5: {f:1, e:'👑', t:'Os nomes do Rei', ref:'Isaías 9:2-7', v:'Porque um menino nos nasceu, um filho nos foi dado, e o governo está sobre os seus ombros. E ele será chamado Maravilhoso Conselheiro, Deus Poderoso, Pai Eterno, Príncipe da Paz.', vr:'Isaías 9:6',
+   p:'Cada nome mostra quem Jesus é: Conselheiro quando você não sabe o que fazer, Deus Poderoso quando você se sente fraco, Pai Eterno quando se sente sozinho e Príncipe da Paz quando tudo está agitado.',
+   k:'Escolha o nome de Jesus que você mais precisa hoje e ore usando esse nome. Por exemplo: “Jesus, Príncipe da Paz, acalma o meu coração…”.',
+   c:'Façam uma coroa de papel e escrevam nela os 4 nomes. Cada um usa a coroa e diz qual nome mais gostou.'},
+ 6: {f:1, e:'🌱', t:'Um broto no tronco', ref:'Isaías 11:1-5', v:'Um ramo surgirá do tronco de Jessé, e das suas raízes brotará um renovo.', vr:'Isaías 11:1',
+   p:'A família do rei Davi parecia uma árvore cortada, sem futuro. Mas Deus prometeu que dali nasceria um broto. Jesus é esse broto: Deus faz nascer vida onde ninguém espera.',
+   k:'Pense numa área da sua vida que parece um “tronco cortado”. Entregue essa área a Deus em oração e peça um broto de esperança.',
+   c:'Plantem um grão de feijão num algodão molhado e acompanhem o broto crescer até o Natal.'},
+ 7: {f:1, e:'🏘️', t:'Belém, a pequena', ref:'Miqueias 5:2-4', v:'Mas tu, Belém-Efrata, embora pequena entre os clãs de Judá, de ti virá para mim aquele que será o governante sobre Israel.', vr:'Miqueias 5:2',
+   p:'Deus escolheu uma cidadezinha, e não uma capital, para o nascimento do Rei. Ele gosta de usar o que parece pequeno. Se você se sente pequeno, saiba: Deus enxerga você.',
+   k:'Faça hoje uma gentileza pequena e escondida: lavar uma louça que não é sua, mandar uma mensagem carinhosa, ajudar alguém sem que peçam.',
+   c:'Construam uma “Belém” com caixas, blocos ou almofadas, e deixem montada até o Natal.'},
+ 8: {f:1, e:'✝️', t:'Ele veio para nos curar', ref:'Isaías 53:3-6', v:'Mas ele foi transpassado por causa das nossas transgressões, foi esmagado por causa de nossas iniquidades; o castigo que nos trouxe paz estava sobre ele, e pelas suas feridas fomos curados.', vr:'Isaías 53:5',
+   p:'O bebê da manjedoura veio com uma missão: levar sobre si o castigo que era nosso. O Natal e a cruz fazem parte da mesma história de amor.',
+   k:'Leia o versículo de novo trocando “nossas” por “minhas” e “fomos” por “fui”. Depois agradeça a Jesus pelo que Ele fez por você.',
+   c:'Recortem um coração de papel e colem nele um curativo. Expliquem: Jesus veio curar o “dodói” do coração, que é o pecado.'},
+ 9: {f:2, e:'🙏', t:'Uma oração respondida', ref:'Lucas 1:5-25', v:'Não tenha medo, Zacarias; sua oração foi ouvida. Isabel, sua mulher, lhe dará um filho, e você lhe dará o nome de João.', vr:'Lucas 1:13',
+   p:'Zacarias e Isabel oraram por um filho durante anos. Deus respondeu, e o menino João prepararia o caminho para Jesus. Deus ouve, mesmo quando a resposta parece demorar.',
+   k:'Escreva um pedido de oração antigo, coloque num envelope com a data de hoje e ore por ele todos os dias até o Natal.',
+   c:'Cada um escreve ou desenha um pedido e coloca numa “caixinha de oração”. Orem juntos pelos pedidos.'},
+ 10: {f:2, e:'🕊️', t:'O anjo visita Maria', ref:'Lucas 1:26-33', v:'Não tenha medo, Maria; você foi agraciada por Deus! Você ficará grávida e dará à luz um filho, e lhe porá o nome de Jesus.', vr:'Lucas 1:30-31',
+   p:'Maria era uma jovem simples de Nazaré, e Deus a escolheu para a missão mais importante da história. Para Deus, ninguém é comum demais.',
+   k:'Escreva um bilhete para alguém dizendo uma qualidade que você vê nessa pessoa. Entregue ou mande por mensagem.',
+   c:'Brinquem de “anjo mensageiro”: cada um entrega bilhetinhos de carinho para as pessoas da casa.'},
+ 11: {f:2, e:'💛', t:'O “sim” de Maria', ref:'Lucas 1:34-38', v:'Sou serva do Senhor; que aconteça comigo conforme a tua palavra.', vr:'Lucas 1:38',
+   p:'Maria não entendia tudo, mas confiou. O “sim” dela mudou a história. Confiar não é ter todas as respostas: é saber quem está no controle.',
+   k:'Pense em algo que Deus tem colocado no seu coração para fazer. Dê hoje um “sim” prático, mesmo que seja um passo pequeno.',
+   c:'Brinquem de “Deus disse”, como o “mestre mandou”, lembrando que obedecer a Deus é com alegria.'},
+ 12: {f:2, e:'🤗', t:'Um encontro cheio de alegria', ref:'Lucas 1:39-45', v:'Feliz é aquela que creu que se cumprirá aquilo que o Senhor lhe disse!', vr:'Lucas 1:45',
+   p:'Maria foi visitar a prima Isabel, e até o bebê na barriga de Isabel pulou de alegria. Onde Jesus está, os encontros ficam cheios de alegria.',
+   k:'Visite ou ligue para alguém que você não vê faz tempo. Chamada de vídeo vale!',
+   c:'Façam um cartão de Natal para entregar numa visita: avós, vizinhos ou alguém da igreja.'},
+ 13: {f:2, e:'🎶', t:'A canção de Maria', ref:'Lucas 1:46-55', v:'Minha alma engrandece ao Senhor e o meu espírito se alegra em Deus, meu Salvador.', vr:'Lucas 1:46-47',
+   p:'Maria transformou o que estava vivendo em louvor. Ela lembrou do que Deus já tinha feito e cantou. Gratidão vira música!',
+   k:'Coloque um louvor de Natal e cante, alto ou baixinho. Depois escreva 5 motivos para engrandecer a Deus hoje.',
+   c:'Façam um “show de louvor” com instrumentos improvisados: panelas, colheres, potes com arroz.'},
+ 14: {f:2, e:'💭', t:'O sonho de José', ref:'Mateus 1:18-25', v:'Ela dará à luz um filho, e você deverá dar-lhe o nome de Jesus, porque ele salvará o seu povo dos seus pecados.', vr:'Mateus 1:21',
+   p:'José era um homem justo e escolheu obedecer, mesmo sem entender tudo. Ele protegeu Maria e o menino. O nome Jesus quer dizer “o Senhor salva”.',
+   k:'Pesquise o significado do seu nome (e de quem mora com você). Depois leia de novo o significado do nome de Jesus e agradeça.',
+   c:'Escrevam o nome de cada pessoa da casa num papel e enfeitem com o significado.'},
+ 15: {f:2, e:'🌅', t:'O sol nascente', ref:'Lucas 1:67-79', v:'Por causa das ternas misericórdias de nosso Deus, pelas quais do alto nos visitará o sol nascente, para brilhar sobre aqueles que estão vivendo nas trevas e na sombra da morte.', vr:'Lucas 1:78-79',
+   p:'Zacarias, que tinha ficado mudo por duvidar, voltou a falar louvando a Deus. Ele chamou Jesus de “sol nascente”: a luz que chega depois da noite.',
+   k:'Pare um momento ao amanhecer ou ao entardecer e observe o céu mudar de cor. Agradeça pela luz de Jesus na sua vida.',
+   c:'Desenhem um sol nascendo atrás das montanhas e escrevam: “Jesus é a luz”.'},
+ 16: {f:3, e:'🫏', t:'A viagem até Belém', ref:'Lucas 2:1-5', v:'Assim, José também foi da cidade de Nazaré da Galileia para a Judeia, para Belém, cidade de Davi, porque pertencia à casa e à linhagem de Davi.', vr:'Lucas 2:4',
+   p:'Maria e José fizeram uma viagem difícil, de cerca de 150 km, com Maria grávida. Deus usou até uma ordem do imperador para cumprir a profecia de Miqueias. Ele cuida dos detalhes.',
+   k:'Faça uma caminhada, mesmo curta, e converse com Deus enquanto anda.',
+   c:'Brinquem de “viagem a Belém” pela casa, com mochila e um mapa desenhado até a árvore de Natal.'},
+ 17: {f:3, e:'🌾', t:'Não havia lugar', ref:'Lucas 2:6-7', v:'E ela deu à luz o seu primogênito. Envolveu-o em panos e o colocou numa manjedoura, porque não havia lugar para eles na hospedaria.', vr:'Lucas 2:7',
+   p:'O Rei do universo nasceu num lugar de animais, porque não havia lugar para Ele. Hoje Jesus ainda procura lugar: no seu coração, na sua agenda, na sua casa.',
+   k:'Separe um lugar para Jesus na sua rotina: escolha um horário de 10 minutos por dia para ler a Bíblia até o fim do ano.',
+   c:'Montem uma manjedoura com uma caixa de sapato e palha (ou papel picado).'},
+ 18: {f:3, e:'🐑', t:'Boas notícias para os pastores', ref:'Lucas 2:8-12', v:'Não tenham medo. Estou lhes trazendo boas novas de grande alegria, que são para todo o povo: Hoje, na cidade de Davi, lhes nasceu o Salvador, que é Cristo, o Senhor.', vr:'Lucas 2:10-11',
+   p:'O primeiro anúncio do Natal foi para pastores, gente simples e esquecida. As boas notícias de Jesus são para todos, inclusive para você.',
+   k:'Conte a alguém, de um jeito simples, por que o Natal é importante para você.',
+   c:'Façam ovelhinhas com algodão e contem a história dos pastores com elas.'},
+ 19: {f:3, e:'👼', t:'Glória a Deus!', ref:'Lucas 2:13-14', v:'Glória a Deus nas alturas, e paz na terra aos homens aos quais ele concede o seu favor.', vr:'Lucas 2:14',
+   p:'Uma multidão de anjos encheu o céu de louvor. O céu inteiro celebrou o nascimento de Jesus, e nós também podemos celebrar!',
+   k:'Faça um momento de louvor: escolha 3 músicas e cante com quem estiver por perto, ou sozinho, em voz alta!',
+   c:'Façam anjos de papel e pendurem na árvore ou na janela.'},
+ 20: {f:3, e:'🏃', t:'Correram para ver', ref:'Lucas 2:15-20', v:'Os pastores voltaram glorificando e louvando a Deus por tudo o que tinham visto e ouvido, como lhes fora dito.', vr:'Lucas 2:20',
+   p:'Os pastores não esperaram: foram depressa, viram Jesus e saíram contando para todo mundo. Quem encontra Jesus não consegue ficar quieto.',
+   k:'Mande hoje um versículo deste advento para 3 pessoas.',
+   c:'Brinquem de “pastores mensageiros”: corram para contar uma boa notícia a cada pessoa da casa.'},
+ 21: {f:3, e:'✨', t:'Os magos seguem a estrela', ref:'Mateus 2:1-2, 9-11', v:'Quando tornaram a ver a estrela, encheram-se de júbilo. Ao entrarem na casa, viram o menino com Maria, sua mãe, e, prostrando-se, o adoraram.', vr:'Mateus 2:10-11',
+   p:'Os magos viajaram de longe guiados por uma estrela. Quando encontraram Jesus, se ajoelharam e deram presentes. Adorar é dar a Jesus o nosso melhor.',
+   k:'Escolha um “presente” para dar a Jesus: tempo, um hábito novo, uma oferta, ajudar alguém. E coloque em prática.',
+   c:'Façam uma estrela bem grande para o topo da árvore ou para a janela.'},
+ 22: {f:3, e:'👴', t:'Simeão viu a salvação', ref:'Lucas 2:25-32', v:'Pois os meus olhos já viram a tua salvação, que preparaste à vista de todos os povos.', vr:'Lucas 2:30-31',
+   p:'Simeão esperou a vida inteira para ver o Salvador. Quando segurou o bebê Jesus nos braços, louvou a Deus. Vale a pena esperar no Senhor.',
+   k:'Ligue ou visite uma pessoa idosa e pergunte qual é o versículo preferido dela.',
+   c:'Façam um desenho para entregar a um avô, uma avó ou um vizinho idoso.'},
+ 23: {f:4, e:'🎁', t:'O problema e o presente', ref:'Romanos 3:23; 6:23', v:'Pois o salário do pecado é a morte, mas o dom gratuito de Deus é a vida eterna em Cristo Jesus, nosso Senhor.', vr:'Romanos 6:23',
+   p:'Todos nós erramos e ficamos longe de Deus (Romanos 3:23), e o preço do pecado é a morte. Mas Deus oferece um presente de graça: a vida eterna em Jesus. Presente não se compra: se recebe.',
+   k:'Embrulhe uma caixinha vazia e escreva por fora “Romanos 6:23”. Deixe embaixo da árvore até o dia 25.',
+   c:'Expliquem a diferença entre “salário” (o que a gente ganha trabalhando) e “presente” (o que a gente recebe de graça).'},
+ 24: {f:4, e:'❤️', t:'Tanto amor', ref:'João 3:16-17', v:'Porque Deus tanto amou o mundo que deu o seu Filho Unigênito, para que todo o que nele crer não pereça, mas tenha a vida eterna.', vr:'João 3:16',
+   p:'A véspera de Natal resume tudo: Deus amou tanto que deu o seu Filho. Não para condenar, mas para salvar. Esse amor tem o seu nome.',
+   k:'Leia João 3:16 colocando o seu nome no lugar de “o mundo”. À noite, antes da ceia, leia Lucas 2:1-20 em voz alta.',
+   c:'Encenem Lucas 2 com fantasias improvisadas: lençol, toalha, coroa de papel. Vale tudo!'},
+ 25: {f:4, e:'🎄', t:'Feliz Natal: o maior presente!', ref:'João 1:12; Romanos 10:9', v:'Contudo, aos que o receberam, aos que creram em seu nome, deu-lhes o direito de se tornarem filhos de Deus.', vr:'João 1:12',
+   p:'Jesus nasceu! A promessa do dia 2 se cumpriu. O presente de Deus está aberto, basta recebê-lo. “Se você confessar com a sua boca que Jesus é Senhor e crer em seu coração que Deus o ressuscitou dentre os mortos, será salvo” (Romanos 10:9).',
+   k:'Abra a caixinha do dia 23 e ore agradecendo pelo maior presente. Se você ainda não entregou a sua vida a Jesus, pode fazer isso hoje com a oração abaixo.',
+   c:'Cantem “parabéns” para Jesus. Ele é o aniversariante do Natal!',
+   pray:'Senhor Jesus, obrigado por ter vindo ao mundo por mim. Eu reconheço que errei e preciso de Ti. Creio que Tu morreste e ressuscitaste. Hoje eu Te recebo como meu Salvador e Senhor. Muda a minha vida. Amém.'},
+};
+
+// posição das portas (embaralhadas, como nos calendários de verdade) e tamanhos
+const ORDER = [10,3,18,7,22,14,2,25,11,6,20,15,5,13,23,9,16,24,4,19,12,21,8,17];
+const SIZE = {25:'big', 3:'w', 9:'w', 13:'w', 17:'w', 20:'w', 24:'w', 7:'t', 15:'t', 22:'t'};
+const RIB = [25, 6, 11, 19, 23];
+const PAL = ['c1', 'c3', 'c0', 'c2', 'c5'];
+
+// armazenamento
+const KEY = 'bb-advento-' + YEAR;
+let st = { o: [], d: [] };
+try { st = Object.assign(st, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+
+const PREVIEW = /[?&]preview\b/.test(location.search);
+const now = new Date();
+const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+const unlocked = (d) => PREVIEW || today >= new Date(YEAR, 11, d);
+const isToday = (d) => today.getTime() === new Date(YEAR, 11, d).getTime();
+const $ = (id) => document.getElementById(id);
+
+function stats() {
+  const xmas = new Date(YEAR, 11, 25);
+  const left = Math.round((xmas - today) / 864e5);
+  if (left > 0) { $('sFalta').textContent = left; $('sFaltaL').textContent = left === 1 ? 'dia até o Natal' : 'dias até o Natal'; }
+  else { $('sFalta').textContent = '🎄'; $('sFaltaL').textContent = left === 0 ? 'Feliz Natal!' : 'Natal chegou'; }
+  $('sAbertas').textContent = st.o.length + '/24';
+  $('sFeitas').textContent = st.d.length;
+}
+
+function build() {
+  const b = $('board'); b.innerHTML = '';
+  ORDER.forEach((d, i) => {
+    const x = D[d], open = st.o.includes(d), lock = !unlocked(d);
+    const el = document.createElement('button');
+    el.className = `box ${SIZE[d] || ''} ${open ? 'opened' : ''} ${st.d.includes(d) ? 'done' : ''} ${lock ? 'locked' : ''} ${isToday(d) ? 'today' : ''}`;
+    el.dataset.d = d;
+    el.setAttribute('aria-label', `Dia ${d}${lock ? ', abre em ' + d + ' de dezembro' : open ? ', ' + x.t : ', toque para abrir'}`);
+    el.innerHTML = `<span class="inside"><span class="n2">${d}</span><span class="done">✓</span><span class="em">${x.e}</span><small>${x.t}</small></span>
+      <span class="lid ${PAL[i % PAL.length]} s${(d * 7) % 6} ${RIB.includes(d) ? 'rib' : ''}">${isToday(d) ? '<span class="hoje">HOJE</span>' : ''}<span class="num">${d}</span><span class="knob"></span>${lock ? '<span class="lock">🔒</span>' : ''}</span>`;
+    el.onclick = () => tap(el, d);
+    b.appendChild(el);
+  });
+  stats();
+}
+
+function toast(t) {
+  const el = $('toast'); el.textContent = t; el.classList.add('show');
+  clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+function tap(el, d) {
+  if (!unlocked(d)) {
+    el.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-5px)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(0)' }], { duration: 300 });
+    return toast(`Essa porta abre no dia ${d}/12. Falta pouco! 🎁`);
+  }
+  if (!st.o.includes(d)) {
+    st.o.push(d); save(); el.classList.add('opened'); stats();
+    setTimeout(() => show(d), 520);
+  } else show(d);
+}
+
+function show(d) {
+  const x = D[d], done = st.d.includes(d);
+  const col = { 1: 'var(--navy)', 2: 'var(--navy-soft)', 3: 'var(--orange)', 4: 'var(--green-deep)' }[x.f];
+  $('sheet').innerHTML = `
+    <div class="sh-top" style="background:${col}">
+      <button class="x" id="xBtn" aria-label="Fechar">×</button>
+      <div class="em">${x.e}</div>
+      <div class="d">DIA ${d} DE DEZEMBRO</div>
+      <h2 id="shTitle">${x.t}</h2>
+      <span class="ph">${PHASES[x.f]}</span>
+    </div>
+    <div class="sh-body">
+      <div class="blk"><h3>📖 LEIA</h3><div class="ref">${x.ref}</div>
+        <blockquote>“${x.v}”<cite>${x.vr.toUpperCase()} · NVI</cite></blockquote></div>
+      <div class="blk"><h3>💭 PENSE</h3><p>${x.p}</p></div>
+      <div class="blk task"><h3>⭐ TAREFA DO DIA</h3><p>${x.k}</p>
+        <div class="kids"><b>Com crianças:</b> ${x.c}</div></div>
+      ${x.pray ? `<div class="blk pray"><h3>🙏 ORAÇÃO</h3><p>${x.pray}</p></div>
+        <a class="cta" href="${GUIA}" target="_blank" rel="noopener"><b>Continue em 2027 com Jesus 🎁</b><span>Baixe grátis o Guia Devocional Bora Bibliar e comece o ano na Palavra.</span></a>` : ''}
+      <div class="acts">
+        <button class="btn main ${done ? 'ok' : ''}" id="doneBtn">${done ? 'Tarefa feita! ⭐' : '✓ Fiz a tarefa'}</button>
+        <button class="btn ghost" id="shareBtn" style="flex:0 0 auto">Compartilhar</button>
+      </div>
+    </div>`;
+  $('ov').classList.add('show'); $('ov').setAttribute('aria-hidden', 'false');
+  $('sheet').scrollTop = 0;
+  $('xBtn').onclick = close;
+  $('doneBtn').onclick = () => {
+    const i = st.d.indexOf(d);
+    if (i >= 0) st.d.splice(i, 1); else { st.d.push(d); confetti(); }
+    save(); build(); show(d);
+  };
+  $('shareBtn').onclick = () => share(d);
+  setTimeout(() => $('xBtn').focus(), 50);
+}
+
+function close() {
+  $('ov').classList.remove('show'); $('ov').setAttribute('aria-hidden', 'true');
+}
+$('ov').addEventListener('click', (e) => { if (e.target.id === 'ov') close(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+
+async function share(d) {
+  const x = D[d];
+  const text = `Advento Bora Bibliar · Dia ${d}: ${x.t}\n“${x.v}” (${x.vr})\n\nAbra uma porta por dia até o Natal:`;
+  const url = location.origin + location.pathname;
+  try {
+    if (navigator.share) return await navigator.share({ title: 'Advento Bora Bibliar', text, url });
+    await navigator.clipboard.writeText(text + ' ' + url); toast('Texto copiado! É só colar 💛');
+  } catch (e) {}
+}
+
+function confetti() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = document.createElement('div'); c.className = 'confetti';
+  const cols = ['#FFA22A', '#FF662A', '#82AC26', '#4F3F84', '#FFE8C7'];
+  for (let i = 0; i < 60; i++) {
+    const p = document.createElement('i');
+    p.style.left = Math.random() * 100 + '%'; p.style.background = cols[i % 5];
+    p.style.animationDelay = Math.random() * .6 + 's'; p.style.animationDuration = 1.8 + Math.random() * 1.4 + 's';
+    c.appendChild(p);
+  }
+  document.body.appendChild(c); setTimeout(() => c.remove(), 3600);
+}
+
+// neve no topo
+(function () {
+  const s = $('snow');
+  for (let i = 0; i < 26; i++) {
+    const f = document.createElement('i'); const z = 3 + Math.random() * 5;
+    f.style.cssText = `left:${Math.random() * 100}%;width:${z}px;height:${z}px;animation-duration:${7 + Math.random() * 8}s;animation-delay:${-Math.random() * 12}s;opacity:${.25 + Math.random() * .45}`;
+    s.appendChild(f);
+  }
+})();
+
+build();
+</script>
+</body>
+</html>
